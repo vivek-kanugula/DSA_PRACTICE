@@ -1,19 +1,18 @@
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
         
-        int max  = 0 , sum = 0 , n = cardPoints.length;
+        int max = 0 , n = cardPoints.length , curr = 0;
         for(int i=0;i<k;i++)
         {
-            sum += cardPoints[i];
+            curr += cardPoints[i];
         }
-        if(k == n)
-            return sum;
-        max = sum;
-        for(int i = k-1;i>=0;i--)
+        max = curr;
+        int i = k-1 , j = n-1;
+        while(i >= 0)
         {
-            sum -= cardPoints[i];
-            sum += cardPoints[n-k+i];
-            max = Math.max(max , sum);
+            curr-=cardPoints[i--];
+            curr += cardPoints[j--];
+            max = Math.max(max,curr);
         }
         return max;
     }
