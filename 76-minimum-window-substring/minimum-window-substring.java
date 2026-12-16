@@ -1,29 +1,34 @@
 class Solution {
     public String minWindow(String s, String t) {
-
-        int i = 0, j = 0, n = s.length(), m = t.length(), min = 100000, cnt = 0 , target = 0;
-        String str = "";
-        HashMap<Character, Integer> hm = new HashMap<>();
-        for (int x = 0; x < m; x++)
-            hm.put(t.charAt(x), hm.getOrDefault(t.charAt(x), 0) + 1);
-        target = hm.size();
-        while (j < n) {
-            hm.put(s.charAt(j) , hm.getOrDefault(s.charAt(j),0)-1);
-            if(hm.get(s.charAt(j)) == 0)
+        
+        int i = 0 , j = 0 , cnt = 0,  m = s.length() , n = t.length(), start = -1 , min = Integer.MAX_VALUE;
+        int[] ft = new int[128];
+        for(i=0;i<n;i++)
+        {
+            if(ft[t.charAt(i)] == 0)
                 cnt++;
-            while(cnt == target){
-                if((j-i+1) < min){
+            ft[t.charAt(i)]++;
+        }
+        i=0;
+        while(j < m){
+
+            ft[s.charAt(j)]--;
+            if(ft[s.charAt(j)] == 0)
+                cnt--;
+            while(i<=j && cnt == 0)
+            {
+                if(min > (j-i+1))
+                {
                     min = j-i+1;
-                    str = s.substring(i,j+1);
+                    start = i;
                 }
-                hm.put(s.charAt(i) , hm.get(s.charAt(i))+1);
-                if(hm.get(s.charAt(i)) > 0)
-                    cnt--;
+                ft[s.charAt(i)]++;
+                if(ft[s.charAt(i)] > 0)
+                    cnt++;
                 i++;
             }
             j++;
         }
-        return str;
+        return start == -1 ? "" : s.substring(start,start+min);
     }
-
 }
