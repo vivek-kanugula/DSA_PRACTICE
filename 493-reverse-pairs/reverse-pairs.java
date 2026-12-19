@@ -18,18 +18,19 @@ class Solution {
         return (int)cnt;
     }
 
-    public long count(int[] arr , int low , int mid , int high)
-    {
-        long cnt = 0 ;
-        int j = mid+1;
-        for(int i=low;i<=mid;i++)
-        {
-            while(j <= high && 1L*arr[i] > 2L*arr[j])
-                j++;
-            cnt += (j-mid-1);
+    public long count(int[] arr, int low, int mid, int high) {
+    long cnt = 0;
+    int i = low;
+    for (int j = mid + 1; j <= high; j++) {
+        // Advance i until we find the FIRST element in the left half > 2 * arr[j]
+        while (i <= mid && 1L * arr[i] <= 2L * arr[j]) {
+            i++;
         }
-        return cnt;
+        // Since the left half is sorted, every element from i to mid also satisfies the condition
+        cnt += (mid - i + 1);
     }
+    return cnt;
+}
     
     public void merge(int[] arr,int low,int mid,int high)
     {
