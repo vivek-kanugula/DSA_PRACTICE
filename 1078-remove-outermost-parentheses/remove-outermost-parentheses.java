@@ -3,18 +3,22 @@ class Solution {
         
         int open = 0;
         StringBuilder sb = new StringBuilder();
-        for(int i=0;i<s.length();i++)
+        for(char c : s.toCharArray())
         {
-            if(s.charAt(i) == '(')
+            if(c == '(')
             {
                 if(open != 0)
-                    sb.append("(");
+                {
+                    sb.append(c);
+                }
                 open++;
             }
             else
             {
                 if(open != 1)
-                    sb.append(")");
+                {
+                    sb.append(c);
+                }
                 open--;
             }
         }
