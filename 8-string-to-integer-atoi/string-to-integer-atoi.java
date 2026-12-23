@@ -8,13 +8,13 @@ class Solution {
         if(n == 0)
             return 0;
         if(s.charAt(0) == '-' || s.charAt(0) == '+')
-            {
-                if(s.charAt(i) == '-')
-                    sign = true;
-                 i++;  
-            }
+        {
+            if(s.charAt(0) == '-')
+                sign = true;
+            i++;
+        }
 
-        while(i<n && Character.isDigit(s.charAt(i)))
+        while(i < n && Character.isDigit(s.charAt(i)))
         {
             int d = s.charAt(i)-'0';
             if(ans > (Integer.MAX_VALUE-d)/10)
