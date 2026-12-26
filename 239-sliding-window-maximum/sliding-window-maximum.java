@@ -1,18 +1,18 @@
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
         
-        int n = nums.length;
+        ArrayDeque<Integer> ad = new ArrayDeque<>();
+        int n = nums.length, ind = 0;
         int[] res = new int[n-k+1];
-        ArrayDeque<Integer> a = new ArrayDeque<>();
         for(int i=0;i<n;i++)
         {
-            if(!a.isEmpty() && a.peekFirst() <= i-k)
-                a.pollFirst();
-            while(!a.isEmpty() && nums[a.peekLast()] < nums[i])
-                a.pollLast();
-            a.addLast(i);
+            while(!ad.isEmpty() && ad.peekFirst() <= i-k)
+                ad.pollFirst();
+            while(!ad.isEmpty() && nums[ad.peekLast()] <= nums[i])
+                ad.pollLast();
+            ad.offerLast(i);
             if(i >= k-1)
-                res[i-k+1] = nums[a.peekFirst()];
+                res[ind++] = nums[ad.peekFirst()];
         }
         return res;
     }
