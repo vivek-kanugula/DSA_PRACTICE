@@ -11,15 +11,14 @@
 class Solution {
     public ListNode middleNode(ListNode head) {
         
-        if(head == null || head.next == null)
+        if(head.next == null)
             return head;
-        ListNode slow = head , fast = head;
-        while(fast != null && fast.next != null)
+        ListNode fast = head.next , slow = head;
+        while(fast.next != null && fast.next.next != null)
         {
             fast = fast.next.next;
             slow = slow.next;
         }
-
-        return slow;
+        return slow.next;
     }
 }
