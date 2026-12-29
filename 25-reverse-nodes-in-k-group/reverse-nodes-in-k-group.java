@@ -11,24 +11,21 @@
 class Solution {
     public ListNode reverseKGroup(ListNode head, int k) {
         
-        ListNode temp = head , prevnode = null , nextnode = null , kthnode = null , newhead = null;
+        ListNode temp = head , prevnode = null , nextnode = null , newhead = null, kthnode = null;
         while(temp != null)
         {
-            kthnode = kthnode(temp,k);
+            kthnode = kth(temp,k);
             if(kthnode == null)
             {
                 if(prevnode != null)
-                {
                     prevnode.next = temp;
-                }
                 break;
             }
-
             nextnode = kthnode.next;
             kthnode.next = null;
             newhead = reverse(temp);
             if(temp == head)
-                head = kthnode;
+                head = newhead;
             else
                 prevnode.next = kthnode;
             prevnode = temp;
@@ -36,8 +33,7 @@ class Solution {
         }
         return head;
     }
-
-    public ListNode kthnode(ListNode head , int k)
+    public ListNode kth(ListNode head,int k)
     {
         ListNode temp = head;
         while(temp != null && k>1)
@@ -47,16 +43,15 @@ class Solution {
         }
         return temp;
     }
-
     public ListNode reverse(ListNode head)
     {
-        ListNode curr = head , prev = null , next = null;
-        while(curr != null)
+        ListNode temp = head , prev = null , next = null;
+        while(temp != null)
         {
-            next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
+            next = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = next;
         }
         return prev;
     }
