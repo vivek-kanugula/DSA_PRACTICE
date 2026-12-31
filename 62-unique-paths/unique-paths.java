@@ -2,20 +2,22 @@ class Solution {
     public int uniquePaths(int m, int n) {
         
         int[][] dp = new int[m][n];
-        for(int[] row : dp)
-            Arrays.fill(row,-1);
-        return path(m-1,n-1,dp);
-    }
-    public int path(int m,int n,int[][] dp)
-    {
-        if(m == 0 && n == 0)
-            return dp[0][0] = 1;
-        if(m < 0 || n < 0)
-            return 0;
-        if(dp[m][n] != -1)
-            return dp[m][n];
-        int left = path(m,n-1,dp);
-        int up = path(m-1,n,dp);
-        return dp[m][n] = left+up;
+        dp[0][0] = 1;
+        for(int i=0;i<m;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                    if(i == 0 && j == 0)
+                    continue;
+                    int left = 0;
+                    if(j > 0)
+                    left = dp[i][j-1];
+                    int up = 0;
+                    if(i > 0)
+                    up = dp[i-1][j];
+                    dp[i][j] = left+up;
+            }
+        }
+        return dp[m-1][n-1];
     }
 }
